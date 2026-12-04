@@ -99,6 +99,21 @@ body:has(.carousel-orange) { background: #eeeded; }
 @media(min-width:741px) {
     .carousel-orange:not(.past-hero) .design-tools { left:12px; right:auto; }
 }
+/* Keep the film beneath retracting browser controls and the caption above them. */
+@media (hover:none) and (pointer:coarse) {
+    html:has(.carousel-orange) { --film-edge:#101010; }
+    html:has(.carousel-orange:not(.past-hero)),
+    body:has(.homepage.carousel-orange:not(.past-hero)) { background-color:var(--film-edge); }
+
+    .film-hero {
+        height:calc(100lvh - var(--wp-admin--admin-bar--height, 0px));
+        padding-bottom:max(0px, calc(100lvh - 100dvh));
+    }
+    .film-hero::before {
+        background:linear-gradient(to bottom, var(--film-edge), rgb(16 16 16 / .30) 11%, transparent 28%,
+            transparent 40%, rgb(16 16 16 / .65) 86%, var(--film-edge));
+    }
+}
 @media(max-width:740px) {
     .carousel-orange.homepage { --header-logo: 72px; }
     .film-caption { margin-bottom:calc(var(--dock-height) + max(20px,4svh)); }
