@@ -1,0 +1,86 @@
+/* Approved logo palette. Layout, type and artwork come from the selected edition. */
+.homepage.brand-palette {
+    --blue: #326B96;
+    --red: #DF1D3B;
+    --action-color: var(--blue);
+    --nav-color: var(--red);
+    --navy: #102B42;
+    --tint: #F0F6FA;
+    --white: #FFFFFF;
+    --base-surface: var(--white);
+    --secondary-surface: var(--tint);
+    --paper: var(--base-surface);
+    --surface: var(--secondary-surface);
+    --ink: var(--navy);
+    --muted: var(--navy);
+    --accent: var(--action-color);
+    --button: var(--action-color);
+    --action-paper: var(--action-color);
+    --action-ink: var(--white);
+    color: var(--ink);
+}
+
+.homepage.brand-palette.pale-red { --tint:var(--pale-red); }
+
+.homepage.brand-palette.mist-base {
+    --base-surface: var(--tint);
+    --secondary-surface: var(--white);
+}
+
+.homepage.brand-palette.red-buttons {
+    --action-color: var(--red);
+    --nav-color: var(--blue);
+}
+
+.brand-palette .site-masthead,
+.brand-palette .picker-trigger { background:var(--base-surface); color:var(--ink); }
+.brand-palette :is(.primary-nav a,.home-footer nav a) { color:var(--nav-color); }
+.brand-palette :is(.motion-control,.text-action,.dialog-close) { color:var(--action-color); }
+.brand-palette .section-label { color:var(--ink); }
+.brand-palette :is(.book,.home-cta,.dialog-submit):hover { text-decoration:underline; text-underline-offset:.2em; }
+.brand-palette :is(a,button,summary):focus-visible { outline:2px solid var(--navy); outline-offset:2px; }
+.brand-palette .booking-dialog { background:var(--base-surface); }
+.brand-palette .booking-form :is(input,textarea,select) { background:var(--base-surface); color:var(--ink); border-color:var(--action-color); }
+
+body:has(.carousel-orange.brand-palette) { background:#F0F6FA; }
+body:has(.carousel-orange.pale-red) { background:var(--pale-red); }
+body:has(.carousel-orange.mist-base) { background:#FFFFFF; }
+.brand-palette.carousel-orange { --panel:var(--base-surface); --selected-ink:var(--white); }
+.brand-palette .head-orbit .nav-book { color:var(--nav-color); }
+.brand-palette .head-orbit .nav-book span,
+.brand-palette .foot-dial nav a:last-child { background:var(--action-color); color:var(--white); border-color:var(--action-color); }
+.brand-palette .foot-dial nav a { background:var(--base-surface); }
+.brand-palette.carousel-orange .event-section { background:var(--secondary-surface); }
+.brand-palette.carousel-orange .reviews-section { background:linear-gradient(var(--paper), var(--surface) 14%, var(--surface) 86%, var(--paper)); }
+
+.brand-palette.carousel-orange .event-section {
+    background-image:linear-gradient(var(--base-surface),transparent min(12%,50px),transparent max(88%,calc(100% - 50px)),var(--base-surface));
+}
+
+body:has(.carousel-orange.dark-mode) { background:#101010; }
+.homepage.brand-palette.dark-mode {
+    color-scheme:dark;
+    --base-surface:#101010;
+    --secondary-surface:#1c1c1c;
+    --ink:var(--white);
+    --muted:color-mix(in srgb,var(--white) 74%,var(--base-surface));
+
+    --nav-color:var(--tint);
+}
+.dark-mode .film-hero { background-color:var(--base-surface); }
+.dark-mode .design-picker::backdrop { background:rgb(0 0 0 / .55); }
+.dark-mode :is(.pan-card h2,.home-section h2,.event-section h2) { color:var(--nav-color); }
+.dark-mode .counter-card:not(.card-soede) { background:var(--tint); color:var(--navy); }
+.dark-mode .card-soede { border:1px solid var(--tint); }
+.dark-mode .counter-card:not(.card-soede) h2 { color:inherit; }
+.dark-mode .site-masthead .primary-nav {
+    background:linear-gradient(155deg, color-mix(in srgb,var(--secondary-surface) 92%,transparent), rgb(16 16 16 / .88));
+    border-color:color-mix(in srgb,var(--nav-color) 28%,transparent);
+    box-shadow:inset 0 1px 0 rgb(255 255 255 / .1),0 4px 18px rgb(0 0 0 / .32);
+}
+.dark-mode .site-masthead .primary-nav a:not([aria-current]) { color:var(--nav-color); }
+.dark-mode .primary-nav a::before { background:rgb(255 255 255 / .12); }
+.dark-mode :is(.text-action,.dialog-close) { color:var(--nav-color); }
+.dark-mode :is(a,button,summary,input,select,textarea):focus-visible { outline:2px solid currentColor; }
+.dark-mode .booking-form :is(input,textarea,select) { background:var(--surface); border-color:var(--muted); }
+.dark-mode .booking-dialog::backdrop { background:#080808; opacity:.72; }
