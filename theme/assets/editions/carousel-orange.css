@@ -68,8 +68,23 @@ body:has(.carousel-orange) { background: #eeeded; }
     border-radius:99px; box-shadow:0 3px 10px rgb(0 0 0 / .32);
     font:700 16px/1.2 "Menu Sans",sans-serif;
 }
-.film-book svg { grid-area:1 / 1; justify-self:start; z-index:1; display:block; width:var(--pan-size); height:auto; }
-.film-book > span {
+@property --batter-angle {
+    syntax:"<angle>";
+    inherits:true;
+    initial-value:360deg;
+}
+.pan-art {
+    position:relative; grid-area:1 / 1; justify-self:start; z-index:1;
+    width:var(--pan-size); aspect-ratio:1;
+}
+.pan-art::before {
+    content:""; position:absolute; inset:2%; border-radius:50%;
+    background:radial-gradient(circle at 42% 38%, #303236, #17181a 80%);
+    border:1px solid #47494c;
+}
+.pan-batter, .pan-spreader { position:absolute; inset:0; width:100%; height:100%; }
+.pan-spreader { opacity:0; }
+.film-book .booking-arrow {
     grid-area:1 / 1; justify-self:end; display:grid; place-items:center;
     width:var(--arrow-size); aspect-ratio:1; border-radius:50%;
     background:#DF1D3B; color:#fff; font-size:22px; line-height:1;
@@ -77,24 +92,25 @@ body:has(.carousel-orange) { background: #eeeded; }
 .film-book:is(:hover,:focus-visible) { box-shadow:0 4px 14px rgb(0 0 0 / .42); }
 .homepage .film-book:focus-visible { outline:3px solid #ADD5F1; outline-offset:3px; }
 .film-book:active { box-shadow:inset 0 2px 5px rgb(16 43 66 / .4); }
-.film-book .turn { transform-origin:50px 50px; }
-.film-book .empty-pan, .film-book .spreader { opacity:0; }
 @media (prefers-reduced-motion:no-preference) {
-    .film-book > span { animation:booking-arrow-right .7s ease-in-out var(--pan-duration) both; }
+    .film-book .booking-arrow { animation:booking-arrow-right .7s ease-in-out var(--pan-duration) both; }
     @keyframes booking-arrow-right {
         from { opacity:0; transform:translateX(calc((var(--pan-size) + var(--arrow-size)) / 2 + 12px - var(--booking-width))) rotate(-45deg); }
         25% { opacity:1; }
         to { opacity:1; transform:translateX(0) rotate(0deg); }
     }
-    .film-book :is(.empty-pan,.turn,.batter-sweep,.spreader) { animation-duration:var(--pan-duration); animation-timing-function:linear; animation-fill-mode:both; }
-    .film-book .empty-pan { filter:brightness(0) invert(.09); animation-name:crepe-pan-base; }
-    .film-book .turn { animation-name:crepe-turn; }
-    .film-book .batter-sweep { stroke-dasharray:100 101; animation-name:crepe-spread; }
-    .film-book .spreader { animation-name:crepe-lift-tool; }
-    @keyframes crepe-turn { 0%,8% { transform:rotate(0); } 90%,100% { transform:rotate(360deg); } }
-    @keyframes crepe-spread { 0%,8% { stroke-dashoffset:100; } 90%,100% { stroke-dashoffset:0; } }
-    @keyframes crepe-pan-base { 0%,90% { opacity:1; } 100% { opacity:0; } }
-    @keyframes crepe-lift-tool { 0%,100% { opacity:0; } 8%,90% { opacity:1; } }
+    /* The leading edge of the batter and the blade share one animated angle. */
+    .pan-art { animation:spread-batter var(--pan-duration) linear both; }
+    .pan-batter {
+        -webkit-mask-image:conic-gradient(#000 0deg var(--batter-angle), transparent var(--batter-angle) 360deg);
+        mask-image:conic-gradient(#000 0deg var(--batter-angle), transparent var(--batter-angle) 360deg);
+    }
+    .pan-spreader {
+        transform:rotate(var(--batter-angle));
+        animation:lift-spreader var(--pan-duration) linear both;
+    }
+    @keyframes spread-batter { 0%,8% { --batter-angle:0deg; } 90%,100% { --batter-angle:360deg; } }
+    @keyframes lift-spreader { 0%,100% { opacity:0; } 8%,90% { opacity:1; } }
 }
 @media(min-width:741px) {
     .carousel-orange:not(.past-hero) .design-tools { left:12px; right:auto; }
