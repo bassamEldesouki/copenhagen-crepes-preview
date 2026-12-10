@@ -78,26 +78,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const masthead = home.querySelector('.site-masthead');
     const nav = masthead.querySelector('.primary-nav');
     const sideBooking = home.querySelector('.crepe-booking');
-    const tabs = [...nav.querySelectorAll('a'), sideBooking];
+    const tabs = [...nav.querySelectorAll('a'), ...home.querySelectorAll('.sheet-links a'), sideBooking];
     const pancakesTab = nav.querySelector('.nav-pancakes');
     const pancakesSection = home.querySelector(pancakesTab.hash);
     const doughSection = home.querySelector('#pandekagedej');
     const bookingSection = home.querySelector('#event');
     const contactSection = home.querySelector('#kontakt');
-    const mobileMenu = nav.querySelector('.mobile-menu');
-    document.addEventListener('click', event => {
-        if (!mobileMenu.contains(event.target) || event.target.closest('a')) mobileMenu.open = false;
+    const storySection = home.querySelector('#om-os');
+    const navigationSheet = home.querySelector('#navigation-sheet');
+    nav.querySelector('.mobile-menu').addEventListener('click', () => navigationSheet.showModal());
+    navigationSheet.addEventListener('click', event => {
+        if (event.target.closest('a') || event.target === navigationSheet) navigationSheet.close();
     });
-    document.addEventListener('focusin', event => {
-        if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && mobileMenu.open) {
-            mobileMenu.open = false;
-            mobileMenu.querySelector('summary').focus();
-        }
-    });
-    matchMedia('(max-width:740px)').addEventListener('change', () => { mobileMenu.open = false; });
+    matchMedia('(max-width:740px)').addEventListener('change', () => navigationSheet.close());
 
     function updateDock() {
         const marker = Math.max(masthead.offsetHeight + 20, innerHeight * .35);
@@ -111,6 +104,8 @@ document.addEventListener('DOMContentLoaded', () => {
             active = sideBooking;
         } else if (containsMarker(contactSection) || atBottom) {
             active = nav.querySelector('[href="#kontakt"]');
+        } else if (containsMarker(storySection)) {
+            active = nav.querySelector('[href="#om-os"]');
         } else if (containsMarker(bookingSection)) {
             active = sideBooking;
         } else if (containsMarker(pancakesSection) && (location.hash === pancakesTab.hash || !containsMarker(doughSection))) {
