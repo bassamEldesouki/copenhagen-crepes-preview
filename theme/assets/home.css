@@ -67,8 +67,11 @@
     box-shadow: inset 0 2px 5px rgb(16 43 66 / .38), inset 0 -1px 2px rgb(255 255 255 / .22);
 }
 @media (min-width:741px) {
+    .primary-nav, .home-footer nav, .crepe-booking { font-size: 1rem; }
     .site-masthead .primary-nav { padding-block: 3px; border-radius: 19px; }
-    .homepage .site-masthead .primary-nav > :where(a,.planned-page) { padding-block: 1px; gap: 0; border-radius: 15px; }
+    .homepage .site-masthead .primary-nav > :where(a,.planned-page) {
+        padding: 3px clamp(7px,calc(2vw - 8px),18px); gap: 0; border-radius: 15px;
+    }
     .site-masthead .dock-icon { width: 16px; height: 16px; }
 }
 @media (min-width:741px) and (hover:hover) {
@@ -87,14 +90,8 @@
 .primary-nav .planned-page small { display: none; }
 .primary-nav .planned-page { cursor: default; }
 .homepage.dark-mode .site-masthead .primary-nav > .planned-page { color: var(--nav-color); }
-@media (min-width:741px) and (max-width:980px) {
-    .homepage .site-masthead .primary-nav > :where(a,.planned-page) {
-        padding-inline: 6px;
-    }
-}
 @media (min-width:741px) and (max-width:840px) {
     .homepage .site-masthead { padding-inline: 14px; column-gap: 8px; }
-    .homepage .site-masthead .primary-nav > :where(a,.planned-page) { padding-inline: 4px; }
 }
 .homepage .navigation-sheet {
     position: fixed; inset: auto 0 var(--sheet-bottom) 0;
