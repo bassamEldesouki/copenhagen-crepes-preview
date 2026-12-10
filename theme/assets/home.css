@@ -29,9 +29,14 @@
 .primary-nav a:hover, .nav-book:hover, .home-footer nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
 .navigation-row { display: contents; }
 .mobile-menu { display: none; }
-.crepe-booking { display:block; flex-shrink:0; width:clamp(54px, 5vw, 72px); aspect-ratio:1; border-radius:50%; filter:drop-shadow(0 3px 4px rgb(16 43 66 / .22)); }
-.crepe-booking img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
-.crepe-booking:is(:hover,:focus-visible) { filter:drop-shadow(0 4px 6px rgb(16 43 66 / .38)); }
+.crepe-booking {
+    display: inline-flex; flex: none; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; padding: 2px 12px; border-radius: 17px;
+    border: 1px solid transparent; color: var(--white); background: var(--red);
+    font: inherit; white-space: nowrap;
+}
+.crepe-booking:is(:hover,:focus-visible,[aria-current]) { background: color-mix(in srgb,var(--red) 88%,var(--navy)); }
+.crepe-booking[aria-current] { font-weight:700; }
 @media (min-width:741px) {
     .homepage .site-masthead { column-gap:12px; }
     .homepage .design-tools { left: 18px; right: auto; }
@@ -61,6 +66,11 @@
     color: white; background: #DF1D3B; font-weight: 700;
     box-shadow: inset 0 2px 5px rgb(16 43 66 / .38), inset 0 -1px 2px rgb(255 255 255 / .22);
 }
+@media (min-width:741px) {
+    .site-masthead .primary-nav { padding-block: 3px; border-radius: 19px; }
+    .homepage .site-masthead .primary-nav > :where(a,.planned-page) { padding-block: 1px; gap: 0; border-radius: 15px; }
+    .site-masthead .dock-icon { width: 16px; height: 16px; }
+}
 @media (min-width:741px) and (hover:hover) {
     .primary-nav a { position: relative; isolation: isolate; overflow: hidden; }
     .primary-nav a::before {
@@ -81,6 +91,10 @@
     .homepage .site-masthead .primary-nav > :where(a,.planned-page) {
         padding-inline: 6px;
     }
+}
+@media (min-width:741px) and (max-width:840px) {
+    .homepage .site-masthead { padding-inline: 14px; column-gap: 8px; }
+    .homepage .site-masthead .primary-nav > :where(a,.planned-page) { padding-inline: 4px; }
 }
 .homepage .navigation-sheet {
     position: fixed; inset: auto 0 var(--sheet-bottom) 0;
@@ -234,11 +248,14 @@
     .client-mark { width: min(100%, 176px); height: 52px; }
 }
 @media(max-width:600px){.admin-bar .site-masthead{top:0}}
-@media(max-width:360px) {
+@media(max-width:390px) {
+    .primary-nav, .home-footer nav, .sheet-links, .crepe-booking { font-size: clamp(.875rem,4.35vw,1.0625rem); }
     .navigation-row { gap: 4px; }
-    .navigation-row .crepe-booking { width: 44px; }
+    .navigation-row .crepe-booking { padding-inline: 5px; }
     .site-masthead .primary-nav { padding-inline: 3px; }
     .homepage .site-masthead .primary-nav > a { padding-inline: 1px; }
+}
+@media(max-width:360px) {
     .homepage .design-tools { gap: 4px; right: 6px; }
     .homepage .design-tools :is(.picker-trigger, summary) { padding-inline: 6px; font-size: .9375rem; }
 }

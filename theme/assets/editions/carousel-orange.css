@@ -16,6 +16,9 @@ body:has(.carousel-orange) { background: #eeeded; }
     --nav-padding: clamp(8px, 1vw, 14px);
     --nav-height: calc(var(--header-logo) + 2 * var(--nav-padding) + env(safe-area-inset-top, 0px));
 }
+@media (min-width:741px) {
+    .carousel-orange.homepage { --nav-padding: 5px; }
+}
 .head-orbit {
     padding-block:calc(var(--nav-padding) + env(safe-area-inset-top, 0px)) var(--nav-padding);
     padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
