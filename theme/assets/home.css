@@ -171,6 +171,7 @@
         flex: 1 1 44px; min-width: 44px; gap: 6px; height: 100%; padding: 3px; font-size: .9375rem;
     }
     .homepage .site-masthead .primary-nav a[aria-current] { flex: 2 1 auto; }
+    .homepage .site-masthead .primary-nav .nav-pancakes { min-width: max-content; }
     .dock-icon { width: 21px; height: 21px; }
     .homepage .home-footer { padding-bottom: calc(var(--dock-height) + 32px); }
     .homepage .design-tools { top: calc((var(--nav-height) - 36px) / 2 + var(--wp-admin--admin-bar--height, 0px)); right: 10px; left: auto; bottom: auto; }
@@ -185,6 +186,9 @@
 }
 @media(max-width:600px){.admin-bar .site-masthead{top:0}}
 @media(max-width:360px) {
+    .navigation-row { gap: 4px; }
+    .navigation-row .crepe-booking { width: 44px; }
+    .homepage .site-masthead .primary-nav a[aria-current] { flex-direction: column; gap: 1px; }
     .homepage .design-tools { gap: 4px; right: 6px; }
     .homepage .design-tools :is(.picker-trigger, summary) { padding-inline: 6px; font-size: .9375rem; }
 }
