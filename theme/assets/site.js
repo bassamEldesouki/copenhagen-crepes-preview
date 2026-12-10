@@ -15,6 +15,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const bounds = picker.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) picker.close();
     });
+    const fontChoices = picker.querySelectorAll('input[name="heading-font"]');
+    const fontKey = 'copenhagen-crepes.heading-font';
+    let savedFont;
+    try { savedFont = localStorage.getItem(fontKey); } catch { /* Storage is optional. */ }
+    fontChoices.forEach(choice => {
+        if (choice.value === savedFont) {
+            choice.checked = true;
+            home.dataset.headingFont = choice.value;
+        }
+        choice.addEventListener('change', () => {
+            home.dataset.headingFont = choice.value;
+            try { localStorage.setItem(fontKey, choice.value); } catch { /* Keep the current selection. */ }
+        });
+    });
     const reviews = home.querySelector('#review-list');
     if (reviews && reviews.children.length > 1) {
         const cards = Array.from(reviews.children);

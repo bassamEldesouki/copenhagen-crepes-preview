@@ -200,6 +200,28 @@
 .palette-matrix { display:grid; gap:20px; }
 .palette-matrix fieldset { margin:0; padding:0; min-width:0; border:0; }
 .palette-matrix legend { padding:0; margin-bottom:8px; font-size:.875rem; font-weight:650; }
+@font-face {
+    font-family:Italiana;
+    src:url(fonts/italiana-regular.ttf) format("truetype");
+    font-display:swap;
+}
+@font-face {
+    font-family:"Lilita One";
+    src:url(fonts/lilita-one.ttf) format("truetype");
+    font-display:swap;
+}
+[data-heading-font="dm-serif"] { --heading-face:"Menu Serif",Georgia,serif; }
+[data-heading-font="dm-sans"] { --heading-face:"Menu Sans",sans-serif; }
+[data-heading-font="italiana"] { --heading-face:Italiana,Georgia,serif; }
+[data-heading-font="lilita"] { --heading-face:"Lilita One",sans-serif; }
+.font-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.font-options label {
+    display:flex; align-items:center; gap:9px; min-height:48px; padding:7px 10px;
+    color:inherit; border:1px solid color-mix(in srgb,currentColor 28%,transparent); border-radius:12px; cursor:pointer;
+}
+.font-options label:has(:checked) { border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); }
+.font-options input { margin:0; accent-color:var(--red); }
+.font-options span { font:400 clamp(16px,3vw,20px)/1.15 var(--heading-face); }
 .palette-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .palette-row a { display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 12px; border:1px solid color-mix(in srgb,currentColor 28%,transparent); border-radius:12px; color:inherit; text-decoration:none; }
 .palette-row a:hover { background:var(--surface); }

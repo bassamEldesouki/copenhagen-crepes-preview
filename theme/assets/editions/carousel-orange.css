@@ -1,10 +1,3 @@
-@font-face {
-    font-family: "Crepes Display";
-    src: url(../fonts/italiana-regular.ttf) format("truetype");
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
 body:has(.carousel-orange) { background: #eeeded; }
 .carousel-orange {
     --paper: #fafafa;
@@ -14,13 +7,13 @@ body:has(.carousel-orange) { background: #eeeded; }
     --selected-ink: #20150a;
     --panel: #fff;
     --surface: var(--panel);
-    --headline: "Crepes Display", Georgia, serif;
+    --headline: var(--heading-face, "Menu Serif", Georgia, serif);
     --gutter: clamp(24px, 4vw, 72px);
     background: var(--paper);
     color: var(--ink);
 }
 .carousel-orange.homepage {
-    --headline: "Crepes Display", Georgia, serif;
+    --headline: var(--heading-face, "Menu Serif", Georgia, serif);
     --header-logo: 96px;
     --nav-padding: clamp(8px, 1vw, 14px);
     --nav-height: calc(var(--header-logo) + 2 * var(--nav-padding) + env(safe-area-inset-top, 0px));
@@ -179,12 +172,6 @@ body:has(.carousel-orange) { background: #eeeded; }
 
 
 /* Product categories and their ingredients. */
-@font-face {
-    font-family: "Counter Script";
-    src: url(../fonts/allura-regular.ttf) format("truetype");
-    font-weight: 400;
-    font-display: swap;
-}
 .counter-menu {
     display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
     gap:clamp(18px,2.3vw,38px); padding-top:clamp(72px,8vw,132px);
@@ -208,8 +195,8 @@ body:has(.carousel-orange) { background: #eeeded; }
     display:block; margin-top:10px; font-size:clamp(12px,.95vw,15px); line-height:1.25; font-weight:650;
     overflow-wrap:anywhere;
 }
-.counter-card h2 { font:800 clamp(24px,3.1vw,48px)/1 "Menu Sans",sans-serif; letter-spacing:-.045em; }
-.counter-card h2 em { display:block; font:400 clamp(30px,2.5vw,40px)/.92 "Counter Script",cursive; letter-spacing:0; }
+.counter-card h2 { font:400 clamp(24px,3.1vw,48px)/1 var(--headline); letter-spacing:-.045em; }
+.counter-card h2 em { display:block; font:400 clamp(30px,2.5vw,40px)/.92 var(--headline); letter-spacing:0; }
 .counter-card p { margin:14px 0 22px; max-width:41ch; line-height:1.5; }
 .card-action {
     margin-top:auto; padding:11px 22px; border:0; border-radius:40px;
