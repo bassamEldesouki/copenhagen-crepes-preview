@@ -207,6 +207,7 @@
 @media(max-width:740px) {
     .homepage { --gutter: max(18px,5vw); --space: 48px; --header-logo:56px; --nav-height:56px; }
     .site-masthead { gap: 10px; }
+    .primary-nav, .crepe-booking { font-size: clamp(.8125rem,3.65vw,.9375rem); }
     .homepage {
         --dock-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
         --dock-bar-height: max(66px, calc(1.7em + 37px));
@@ -246,7 +247,7 @@
 }
 @media(max-width:600px){.admin-bar .site-masthead{top:0}}
 @media(max-width:390px) {
-    .primary-nav, .home-footer nav, .sheet-links, .crepe-booking { font-size: clamp(.875rem,4.35vw,1.0625rem); }
+    .home-footer nav, .sheet-links { font-size: clamp(.875rem,4.35vw,1.0625rem); }
     .navigation-row { gap: 4px; }
     .navigation-row .crepe-booking { padding-inline: 5px; }
     .site-masthead .primary-nav { padding-inline: 3px; }
