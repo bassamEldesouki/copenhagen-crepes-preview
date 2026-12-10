@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = section.getBoundingClientRect();
             return rect.top <= marker && rect.bottom > marker;
         };
-        let active = nav.querySelector('[href="#forside"]');
+        let active = null;
         const atBottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
         if (atBottom && location.hash === '#event' && bookingSection.getBoundingClientRect().bottom > 0) {
             active = sideBooking;
