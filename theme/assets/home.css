@@ -31,7 +31,7 @@
 .mobile-menu { display: none; }
 .crepe-booking {
     display: inline-flex; flex: none; flex-direction: column; align-items: center; justify-content: center;
-    min-width: 44px; min-height: 44px; padding: 2px 12px; border-radius: 17px;
+    min-width: 44px; min-height: 44px; gap: 2px; padding: 7px 20px; border-radius: 17px;
     border: 1px solid transparent; color: var(--white); background: var(--red);
     font: inherit; white-space: nowrap;
 }
@@ -249,7 +249,7 @@
 @media(max-width:390px) {
     .home-footer nav, .sheet-links { font-size: clamp(.875rem,4.35vw,1.0625rem); }
     .navigation-row { gap: 4px; }
-    .navigation-row .crepe-booking { padding-inline: 5px; }
+    .navigation-row .crepe-booking { padding-inline: clamp(10px,calc(10vw - 22px),17px); }
     .site-masthead .primary-nav { padding-inline: 3px; }
     .homepage .site-masthead .primary-nav > a { padding-inline: 1px; }
 }
