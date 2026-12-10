@@ -86,11 +86,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactSection = home.querySelector('#kontakt');
     const storySection = home.querySelector('#om-os');
     const navigationSheet = home.querySelector('#navigation-sheet');
-    nav.querySelector('.mobile-menu').addEventListener('click', () => navigationSheet.showModal());
     navigationSheet.addEventListener('click', event => {
-        if (event.target.closest('a') || event.target === navigationSheet) navigationSheet.close();
+        if (event.target.closest('a')) navigationSheet.hidePopover();
     });
-    matchMedia('(max-width:740px)').addEventListener('change', () => navigationSheet.close());
+    matchMedia('(max-width:740px)').addEventListener('change', () => navigationSheet.hidePopover?.());
 
     function updateDock() {
         const marker = Math.max(masthead.offsetHeight + 20, innerHeight * .35);
