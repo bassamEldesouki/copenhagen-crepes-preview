@@ -1,5 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
+    const languageKey = 'copenhagen-crepes.language';
+    const switcher = document.querySelector('[data-language-switch]');
+    if (switcher) {
+        const view = new URL(location.href);
+        const explicit = view.searchParams.get('lang');
+        let preferred;
+        try { preferred = localStorage.getItem(languageKey); } catch { /* Storage is optional. */ }
+        if (!['da', 'en'].includes(preferred)) {
+            const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+            preferred = languages.map(code => code.toLowerCase().split('-')[0])
+                .find(code => ['da', 'en'].includes(code)) || 'da';
+        }
+        // English static pages have their own path. Only negotiate a neutral Danish entry.
+        if (!['da', 'en'].includes(explicit) && root.lang === 'da' && preferred === 'en') {
+            location.replace(switcher.href + location.hash);
+            return;
+        }
+        document.querySelectorAll('[data-language-switch]').forEach(link => {
+            link.addEventListener('click', () => {
+                try { localStorage.setItem(languageKey, link.hreflang); } catch { /* The URL still selects the language. */ }
+                link.hash = location.hash;
+            });
+        });
+    }
     // Keep font selections saved by earlier versions of the picker.
     const fontKey = 'copenhagen-crepes.heading-font';
     try {
@@ -8,9 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch { /* Use the initial preview when storage is unavailable. */ }
     const home = document.querySelector('.homepage');
     if (!home) return;
-    const dialog = home.querySelector('dialog#booking');
-    const topic = dialog?.querySelector('[name="topic"]');
-    const fields = dialog?.querySelector('[data-event-fields]');
     const picker = home.querySelector('#design-picker');
     const pickerTrigger = home.querySelector('.picker-trigger');
     pickerTrigger.addEventListener('click', event => {
@@ -31,141 +52,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     const reviews = home.querySelector('#review-list');
-    if (reviews && reviews.children.length > 1) {
-        const cards = Array.from(reviews.children);
-        const controls = home.querySelector('.review-controls');
-        const dots = cards.map((card, index) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.setAttribute('aria-controls', reviews.id);
-            dot.setAttribute('aria-label', card.querySelector('.review-select').getAttribute('aria-label'));
-            dot.addEventListener('click', () => featureReview(index));
-            controls.append(dot);
-            return dot;
-        });
-        let current = 0;
-
-        function featureReview(index, focusCard = false) {
-            current = (index + cards.length) % cards.length;
-            for (let offset = 0; offset < cards.length; offset++) {
-                const card = cards[(current + offset) % cards.length];
-                reviews.append(card);
-                card.hidden = offset > 2;
-                card.querySelector('.review-select').hidden = offset === 0;
-            }
-            dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
-            if (focusCard) {
-                cards[current].focus({ preventScroll: true });
-                if (cards[current].getBoundingClientRect().top < 0) {
-                    reviews.scrollIntoView({ block: 'start' });
-                }
-            }
-        }
-
-        cards.forEach((card, index) => {
-            card.querySelector('.review-select').addEventListener('click', () => featureReview(index, true));
-        });
-        controls.addEventListener('keydown', event => {
-            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-            event.preventDefault();
-            featureReview(current + (event.key === 'ArrowRight' ? 1 : -1));
-            dots[current].focus();
-        });
-        featureReview(0);
-        controls.hidden = false;
-    }
+    if (reviews) setupReviews(reviews);
 
     const masthead = home.querySelector('.site-masthead');
-    const nav = masthead.querySelector('.primary-nav');
-    const sideBooking = home.querySelector('.crepe-booking');
-    const tabs = [...nav.querySelectorAll('a'), ...home.querySelectorAll('.sheet-links a'), sideBooking];
-    const pancakesTab = nav.querySelector('.nav-pancakes');
-    const pancakesSection = home.querySelector(pancakesTab.hash);
-    const doughSection = home.querySelector('#pandekagedej');
-    const bookingSection = home.querySelector('#event');
-    const contactSection = home.querySelector('#kontakt');
-    const storySection = home.querySelector('#om-os');
     const navigationSheet = home.querySelector('#navigation-sheet');
     navigationSheet.addEventListener('click', event => {
         if (event.target.closest('a')) navigationSheet.hidePopover();
     });
     matchMedia('(max-width:740px)').addEventListener('change', () => navigationSheet.hidePopover?.());
 
-    function updateDock() {
-        if (!pancakesSection) return;
-        const marker = Math.max(masthead.offsetHeight + 20, innerHeight * .35);
-        const containsMarker = section => {
-            const rect = section.getBoundingClientRect();
-            return rect.top <= marker && rect.bottom > marker;
-        };
-        let active = null;
-        const atBottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
-        if (atBottom && location.hash === '#event' && bookingSection.getBoundingClientRect().bottom > 0) {
-            active = sideBooking;
-        } else if (containsMarker(contactSection) || atBottom) {
-            active = nav.querySelector('[href="#kontakt"]');
-        } else if (containsMarker(storySection)) {
-            active = nav.querySelector('.nav-about');
-        } else if (containsMarker(bookingSection)) {
-            active = sideBooking;
-        } else if (containsMarker(pancakesSection) && (location.hash === pancakesTab.hash || !containsMarker(doughSection))) {
-            active = pancakesTab;
-        } else if (containsMarker(doughSection)) {
-            active = nav.querySelector('[href="#pandekagedej"]');
-        }
-        tabs.forEach(tab => {
-            const current = active && tab.href === active.href ? 'location' : null;
-            if (tab.getAttribute('aria-current') === current) return;
-            if (current) tab.setAttribute('aria-current', current);
-            else tab.removeAttribute('aria-current');
-        });
-    }
-    let pendingDockFrame = 0;
-    function scheduleDockUpdate() {
-        if (pendingDockFrame) return;
-        pendingDockFrame = requestAnimationFrame(() => { pendingDockFrame = 0; updateDock(); });
-    }
-    window.addEventListener('scroll', scheduleDockUpdate, { passive: true });
-    window.addEventListener('resize', scheduleDockUpdate);
-    window.addEventListener('hashchange', scheduleDockUpdate);
-    window.addEventListener('pageshow', scheduleDockUpdate);
-    updateDock();
-
-    const updateFields = () => {
-        const workshop = topic.value === 'workshop';
-        fields.hidden = topic.value !== 'event' && !workshop;
-        const workshopFields = dialog.querySelector('[data-workshop-fields]');
-        workshopFields.hidden = !workshop;
-        workshopFields.querySelectorAll('input').forEach(input => { input.disabled = !workshop; });
-        const buyingDough = topic.value === 'dej';
-        dialog.querySelector('#inquiry-title').textContent = workshop ? 'Book en workshop' : buyingDough ? 'Køb pandekagedej' : 'Skriv til os';
-        dialog.querySelector('[data-dough-field]').hidden = !buyingDough;
-        dialog.querySelector('[name="quantity"]').disabled = !buyingDough;
-        dialog.querySelector('.dialog-submit').textContent = buyingDough ? 'Send bestilling ↗' : 'Send forespørgsel ↗';
-        dialog.querySelector('[name="details"]').placeholder = buyingDough ? 'Eventuelle ønsker til din bestilling' : '';
-        fields.querySelectorAll('input').forEach(input => { input.disabled = fields.hidden; });
-    };
-
     home.classList.add('interactive');
     new ResizeObserver(() => {
         home.style.setProperty('--nav-height', masthead.offsetHeight + 'px');
     }).observe(masthead);
-
-    if (topic) updateFields();
-    topic?.addEventListener('change', updateFields);
-    home.addEventListener('click', event => {
-        const trigger = event.target.closest('[data-inquiry], .book');
-        if (trigger && dialog) {
-            event.preventDefault();
-            topic.value = trigger.dataset.inquiry || 'event';
-            dialog.querySelectorAll('[role="alert"], [role="status"]').forEach(el => { el.hidden = true; });
-            updateFields();
-            dialog.showModal();
-        }
-        if (event.target === dialog) dialog.close();
-    });
-    dialog?.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-    if (location.hash === '#booking') dialog?.showModal();
 
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const heroVideo = home.querySelector('.page-hero-video');
@@ -263,7 +162,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const hero = home.querySelector("main > :first-child");
+    const hero = home.querySelector(".film-hero, .page-hero");
+    if (!hero) return;
+    const bookingSection = home.querySelector('#event');
     let visibilityObserver;
     new ResizeObserver(() => {
         visibilityObserver?.disconnect();
@@ -281,3 +182,85 @@ document.addEventListener('DOMContentLoaded', () => {
         if (bookingSection) visibilityObserver.observe(bookingSection);
     }).observe(masthead);
 });
+
+function setupReviews(track) {
+    const cards = [...track.children];
+    const controls = track.nextElementSibling;
+    const dots = controls.querySelector('.guest-dots');
+    const prev = controls.querySelector('[data-review-prev]');
+    const next = controls.querySelector('[data-review-next]');
+    const play = controls.querySelector('[data-review-play]');
+    const english = document.documentElement.lang === 'en';
+    const wide = matchMedia('(min-width: 760px)');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let perPage = 1;
+    let visible = false;
+    let paused = motion.matches;
+    let timer;
+
+    function update() {
+        const last = index === track.children.length - 1;
+        prev.disabled = index === 0;
+        next.disabled = last;
+        play.textContent = paused || last ? '▶' : 'Ⅱ';
+        play.setAttribute('aria-label', paused || last
+            ? (english ? 'Play reviews' : 'Afspil anmeldelser')
+            : (english ? 'Pause reviews' : 'Sæt anmeldelser på pause'));
+        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
+        clearTimeout(timer);
+        if (visible && !paused && !last && !document.hidden &&
+            !track.matches(':hover, :focus-within') && !dots.matches(':focus-within')) {
+            timer = setTimeout(() => go(index + 1), 6500);
+        }
+    }
+
+    function go(i, instant = false) {
+        const page = track.children[i];
+        if (!page) return;
+        index = i;
+        track.scrollTo({left: page.offsetLeft, behavior: instant || motion.matches ? 'instant' : 'smooth'});
+        update();
+    }
+
+    function arrange() {
+        const firstCard = index * perPage;
+        perPage = wide.matches ? 2 : 1;
+        track.replaceChildren();
+        dots.replaceChildren();
+        for (let start = 0; start < cards.length; start += perPage) {
+            const page = document.createElement('div');
+            page.className = 'guest-page';
+            page.append(...cards.slice(start, start + perPage));
+            track.append(page);
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', (english ? 'Show review by ' : 'Vis anmeldelse fra ') + cards[start].querySelector('strong').textContent);
+            dot.onclick = () => go(start / perPage);
+            dots.append(dot);
+        }
+        go(Math.floor(firstCard / perPage), true);
+    }
+    prev.onclick = () => go(index - 1);
+    next.onclick = () => go(index + 1);
+    play.onclick = () => {
+        if (index === track.children.length - 1) { paused = false; go(0); }
+        else { paused = !paused; update(); }
+    };
+    track.addEventListener('scroll', () => {
+        const step = track.children[1]?.offsetLeft - track.children[0].offsetLeft;
+        if (!step) return;
+        const i = Math.round(track.scrollLeft / step);
+        if (i !== index && track.children[i]) { index = i; update(); }
+    }, {passive: true});
+    controls.hidden = false;
+    arrange();
+    wide.addEventListener('change', arrange);
+    motion.addEventListener('change', () => { paused = motion.matches; update(); });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(track);
+    for (const event of ['pointerenter','pointerleave','focusin','focusout']) {
+        track.addEventListener(event, () => requestAnimationFrame(update));
+        dots.addEventListener(event, () => requestAnimationFrame(update));
+    }
+    document.addEventListener('visibilitychange', update);
+}

@@ -39,7 +39,6 @@
 .brand-palette .section-label { color:var(--ink); }
 .brand-palette :is(.book,.home-cta,.dialog-submit):hover { text-decoration:underline; text-underline-offset:.2em; }
 .brand-palette :is(a,button,summary):focus-visible { outline:2px solid var(--navy); outline-offset:2px; }
-.brand-palette .booking-dialog { background:var(--base-surface); }
 .brand-palette .booking-form :is(input,textarea,select) { background:var(--base-surface); color:var(--ink); border-color:var(--action-color); }
 
 body:has(.carousel-orange.brand-palette) { background:#F0F6FA; }
@@ -69,9 +68,9 @@ body:has(.carousel-orange.dark-mode) { background:#101010; }
 }
 .dark-mode .film-hero { background-color:var(--base-surface); }
 .dark-mode .design-picker::backdrop { background:rgb(0 0 0 / .55); }
-.dark-mode :is(.pan-card h2,.home-section h2,.event-section h2) { color:var(--nav-color); }
-.dark-mode .counter-card:not(.card-soede) { background:var(--tint); color:var(--navy); }
-.dark-mode .card-soede { border:1px solid var(--tint); }
+.dark-mode :is(.pan-card h3,.home-section h2,.event-section h2) { color:var(--nav-color); }
+.dark-mode .counter-card:not(.card-soede) { --card-fill:var(--tint); color:var(--navy); }
+.dark-mode .card-soede { --card-edge:var(--tint); }
 .dark-mode .counter-card:not(.card-soede) h2 { color:inherit; }
 .dark-mode .site-masthead .primary-nav, .homepage.dark-mode .navigation-sheet {
     background:linear-gradient(155deg, color-mix(in srgb,var(--secondary-surface) 92%,transparent), rgb(16 16 16 / .88));
@@ -83,4 +82,3 @@ body:has(.carousel-orange.dark-mode) { background:#101010; }
 .dark-mode :is(.text-action,.dialog-close) { color:var(--nav-color); }
 .dark-mode :is(a,button,summary,input,select,textarea):focus-visible { outline:2px solid currentColor; }
 .dark-mode .booking-form :is(input,textarea,select) { background:var(--surface); border-color:var(--muted); }
-.dark-mode .booking-dialog::backdrop { background:#080808; opacity:.72; }
