@@ -53,10 +53,10 @@
 .homepage .site-masthead .primary-nav > :where(a,.planned-page) {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width:44px; min-height: 44px;
     padding: 8px clamp(8px,1vw,16px); border-radius: 17px; color: #326B96;
-    font-size:inherit; line-height: 1.15; font-weight: 650; text-decoration: none; white-space: nowrap;
+    font-size:inherit; line-height: 1.15; font-weight: 400; text-decoration: none; white-space: nowrap;
 }
 .homepage .site-masthead .primary-nav a[aria-current] {
-    color: white; background: #DF1D3B; font-weight: 750;
+    color: white; background: #DF1D3B; font-weight: 700;
     box-shadow: inset 0 2px 5px rgb(16 43 66 / .38), inset 0 -1px 2px rgb(255 255 255 / .22);
 }
 @media (min-width:741px) and (hover:hover) {
@@ -81,18 +81,33 @@
     }
 }
 .homepage .navigation-sheet {
-    position: fixed; inset: auto 0 max(8px,env(safe-area-inset-bottom)) 0;
-    width: min(440px,calc(100% - 16px)); max-height: 85dvh; margin: 0 auto; padding: 0;
+    position: fixed; inset: auto 0 var(--sheet-bottom) 0;
+    width: min(440px,calc(100% - 16px)); max-height: calc(100dvh - var(--sheet-bottom) - env(safe-area-inset-top) - 12px); margin: 0 auto; padding: 0;
     border: 0; border-radius: 24px; background: var(--base-surface); color: var(--ink);
     box-shadow: 0 12px 48px rgb(0 0 0 / .26); overflow: auto; overscroll-behavior: contain;
 }
 .navigation-sheet::backdrop { background: rgb(16 25 32 / .48); backdrop-filter: blur(4px); }
+@media (prefers-reduced-motion: no-preference) {
+    .navigation-sheet {
+        opacity: 0; transform: translateY(8px);
+        transition: opacity 180ms ease, transform 220ms cubic-bezier(.2,.8,.2,1),
+            overlay 220ms allow-discrete, display 220ms allow-discrete;
+    }
+    .navigation-sheet[open] { opacity: 1; transform: translateY(0); }
+    .navigation-sheet::backdrop { opacity: 0; transition: opacity 180ms ease, overlay 220ms allow-discrete, display 220ms allow-discrete; }
+    .navigation-sheet[open]::backdrop { opacity: 1; }
+    @starting-style {
+        .navigation-sheet[open] { opacity: 0; transform: translateY(8px); }
+        .navigation-sheet[open]::backdrop { opacity: 0; }
+    }
+}
 .sheet-banner { position: relative; display: flex; align-items: end; min-height: clamp(88px,15dvh,135px); padding: 16px 22px; background: #102B42; color: #fff; }
 .sheet-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; opacity: .48; }
 .sheet-banner h2 { position: relative; padding: 0; font: 400 var(--title-size)/1.12 var(--headline); }
 .sheet-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; color: #102B42; background: #fff; font: 400 26px/1 sans-serif; }
 .sheet-links { display: grid; padding: 10px; gap: 3px; }
-.sheet-links > * { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px; min-height: 58px; padding: 7px 12px; border-radius: 14px; text-decoration: none; font-weight: 650; }
+.sheet-links > * { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px; min-height: 58px; padding: 7px 12px; border-radius: 14px; text-decoration: none; font-weight: 400; }
+.sheet-links a[aria-current] { font-weight: 700; }
 .sheet-links .dock-icon { padding: 8px; width: 38px; height: 38px; border-radius: 12px; color: var(--navy); background: var(--tint); }
 .sheet-links a::after { content: ""; width: 8px; height: 8px; margin-right: 5px; border: solid var(--red); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .sheet-links a:is(:hover,:focus-visible), .sheet-links a[aria-current] { background: var(--secondary-surface); }
@@ -184,13 +199,18 @@
 @media(max-width:740px) {
     .homepage { --gutter: max(18px,5vw); --space: 48px; --header-logo:56px; --nav-height:56px; }
     .site-masthead { gap: 10px; }
-    .homepage { --dock-height: calc(74px + env(safe-area-inset-bottom, 0px)); }
+    .homepage {
+        --dock-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        --dock-bar-height: 60px;
+        --dock-height: calc(var(--dock-bottom) + var(--dock-bar-height) + 6px);
+        --sheet-bottom: calc(var(--dock-bottom) + var(--dock-bar-height) + 12px);
+    }
     .navigation-row {
-        position: fixed; inset: auto max(9px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));
+        position: fixed; inset: auto max(9px,env(safe-area-inset-right)) var(--dock-bottom) max(9px,env(safe-area-inset-left));
         display:flex; align-items:center; gap:8px; max-width:520px; margin-inline:auto;
     }
     .site-masthead .primary-nav {
-        flex:1; min-width:0; height:60px;
+        flex:1; min-width:0; height:var(--dock-bar-height);
     }
     .homepage .site-masthead .primary-nav > a, .mobile-menu {
         flex: 1 0 auto; height: 100%; font-size: clamp(.8125rem, 3.65vw, .9375rem);
@@ -200,9 +220,13 @@
     .mobile-menu {
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
         min-width: 44px; min-height: 44px; padding: 3px; border: 0;
-        border-radius: 17px; background: transparent; color: var(--nav-color); font-weight: 650;
+        border-radius: 17px; background: transparent; color: var(--nav-color); font-weight: 400;
         line-height: 1.15;
     }
+    .homepage:has(.navigation-sheet[open]) .primary-nav a[aria-current] { font-weight: 400; }
+    .homepage:has(.navigation-sheet[open]) .mobile-menu,
+    .primary-nav:has(.nav-secondary[aria-current]) .mobile-menu { font-weight: 700; }
+    .navigation-sheet::backdrop { clip-path: inset(0 0 calc(74px + env(safe-area-inset-bottom)) 0); }
     .homepage .home-footer { padding-bottom: calc(var(--dock-height) + 32px); }
     .homepage .design-tools { top: calc((var(--nav-height) - 36px) / 2 + var(--wp-admin--admin-bar--height, 0px)); right: 10px; left: auto; bottom: auto; }
     .homepage .design-tools :is(.picker-trigger, summary) { padding: 8px 10px; font-size: .9375rem; }
