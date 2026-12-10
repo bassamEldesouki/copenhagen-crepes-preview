@@ -1,4 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const root = document.documentElement;
+    // Keep font selections saved by earlier versions of the picker.
+    const fontKey = 'copenhagen-crepes.heading-font';
+    try {
+        const savedFont = localStorage.getItem(fontKey);
+        if (['dm-serif', 'dm-sans', 'italiana', 'lilita'].includes(savedFont)) root.dataset.siteFont = savedFont;
+    } catch { /* Use the initial preview when storage is unavailable. */ }
     const home = document.querySelector('.homepage');
     if (!home) return;
     const dialog = home.querySelector('dialog#booking');
@@ -15,18 +22,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const bounds = picker.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) picker.close();
     });
-    const fontChoices = picker.querySelectorAll('input[name="heading-font"]');
-    const fontKey = 'copenhagen-crepes.heading-font';
-    let savedFont;
-    try { savedFont = localStorage.getItem(fontKey); } catch { /* Storage is optional. */ }
+    const fontChoices = picker.querySelectorAll('input[name="site-font"]');
     fontChoices.forEach(choice => {
-        if (choice.value === savedFont) {
-            choice.checked = true;
-            home.dataset.headingFont = choice.value;
-        }
+        if (choice.value === root.dataset.siteFont) choice.checked = true;
         choice.addEventListener('change', () => {
-            home.dataset.headingFont = choice.value;
-            try { localStorage.setItem(fontKey, choice.value); } catch { /* Keep the current selection. */ }
+            root.dataset.siteFont = choice.value;
+            try { localStorage.setItem(fontKey, choice.value); } catch { /* Storage is optional. */ }
         });
     });
     const reviews = home.querySelector('#review-list');
