@@ -84,6 +84,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const doughSection = home.querySelector('#pandekagedej');
     const bookingSection = home.querySelector('#event');
     const contactSection = home.querySelector('#kontakt');
+    const mobileMenu = nav.querySelector('.mobile-menu');
+    document.addEventListener('click', event => {
+        if (!mobileMenu.contains(event.target) || event.target.closest('a')) mobileMenu.open = false;
+    });
+    document.addEventListener('focusin', event => {
+        if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && mobileMenu.open) {
+            mobileMenu.open = false;
+            mobileMenu.querySelector('summary').focus();
+        }
+    });
+    matchMedia('(max-width:740px)').addEventListener('change', () => { mobileMenu.open = false; });
 
     function updateDock() {
         const marker = Math.max(masthead.offsetHeight + 20, innerHeight * .35);
@@ -105,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
             active = nav.querySelector('[href="#pandekagedej"]');
         }
         tabs.forEach(tab => {
-            const current = tab === active ? 'location' : null;
+            const current = tab.hash === active?.hash ? 'location' : null;
             if (tab.getAttribute('aria-current') === current) return;
             if (current) tab.setAttribute('aria-current', current);
             else tab.removeAttribute('aria-current');
