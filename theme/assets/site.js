@@ -92,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     matchMedia('(max-width:740px)').addEventListener('change', () => navigationSheet.hidePopover?.());
 
     function updateDock() {
+        if (!pancakesSection) return;
         const marker = Math.max(masthead.offsetHeight + 20, innerHeight * .35);
         const containsMarker = section => {
             const rect = section.getBoundingClientRect();
@@ -104,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (containsMarker(contactSection) || atBottom) {
             active = nav.querySelector('[href="#kontakt"]');
         } else if (containsMarker(storySection)) {
-            active = nav.querySelector('[href="#om-os"]');
+            active = nav.querySelector('.nav-about');
         } else if (containsMarker(bookingSection)) {
             active = sideBooking;
         } else if (containsMarker(pancakesSection) && (location.hash === pancakesTab.hash || !containsMarker(doughSection))) {
@@ -113,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
             active = nav.querySelector('[href="#pandekagedej"]');
         }
         tabs.forEach(tab => {
-            const current = tab.hash === active?.hash ? 'location' : null;
+            const current = active && tab.href === active.href ? 'location' : null;
             if (tab.getAttribute('aria-current') === current) return;
             if (current) tab.setAttribute('aria-current', current);
             else tab.removeAttribute('aria-current');
@@ -131,9 +132,13 @@ document.addEventListener('DOMContentLoaded', () => {
     updateDock();
 
     const updateFields = () => {
-        fields.hidden = topic.value !== 'event';
+        const workshop = topic.value === 'workshop';
+        fields.hidden = topic.value !== 'event' && !workshop;
+        const workshopFields = dialog.querySelector('[data-workshop-fields]');
+        workshopFields.hidden = !workshop;
+        workshopFields.querySelectorAll('input').forEach(input => { input.disabled = !workshop; });
         const buyingDough = topic.value === 'dej';
-        dialog.querySelector('#inquiry-title').textContent = buyingDough ? 'Køb pandekagedej' : 'Skriv til os';
+        dialog.querySelector('#inquiry-title').textContent = workshop ? 'Book en workshop' : buyingDough ? 'Køb pandekagedej' : 'Skriv til os';
         dialog.querySelector('[data-dough-field]').hidden = !buyingDough;
         dialog.querySelector('[name="quantity"]').disabled = !buyingDough;
         dialog.querySelector('.dialog-submit').textContent = buyingDough ? 'Send bestilling ↗' : 'Send forespørgsel ↗';
@@ -163,8 +168,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (location.hash === '#booking') dialog?.showModal();
 
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const heroVideo = home.querySelector('.page-hero-video');
+    if (heroVideo) {
+        let visible = false;
+        const syncPlayback = () => {
+            if (visible && !document.hidden && !motionPreference.matches) {
+                heroVideo.play().catch(() => { /* The poster remains visible if autoplay is blocked. */ });
+            } else {
+                heroVideo.pause();
+            }
+        };
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            syncPlayback();
+        }).observe(heroVideo.parentElement);
+        document.addEventListener('visibilitychange', syncPlayback);
+        motionPreference.addEventListener('change', syncPlayback);
+    }
     const clientTrack = home.querySelector('.client-track');
-    const clientLogos = clientTrack.querySelector('.client-group').children;
+    const clientLogos = clientTrack?.querySelector('.client-group').children;
     let selectedLogo = 0;
     let logoSlide;
     home.querySelectorAll('[data-client-step]').forEach(button => {
@@ -246,9 +268,16 @@ document.addEventListener('DOMContentLoaded', () => {
     new ResizeObserver(() => {
         visibilityObserver?.disconnect();
         const top = masthead.offsetHeight + (parseFloat(getComputedStyle(masthead).top) || 0);
-        visibilityObserver = new IntersectionObserver(([entry]) => {
-            home.classList.toggle('past-hero', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+        visibilityObserver = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.target === hero) {
+                    home.classList.toggle('past-hero', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+                } else {
+                    home.classList.toggle('booking-in-view', entry.isIntersecting);
+                }
+            }
         }, { rootMargin: '-' + (top + 1) + 'px 0px 0px' });
         visibilityObserver.observe(hero);
+        if (bookingSection) visibilityObserver.observe(bookingSection);
     }).observe(masthead);
 });

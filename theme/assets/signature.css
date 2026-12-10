@@ -75,9 +75,9 @@ body:has(.carousel-orange.dark-mode) { background:#101010; }
 .dark-mode .counter-card:not(.card-soede) h2 { color:inherit; }
 .dark-mode .site-masthead .primary-nav, .homepage.dark-mode .navigation-sheet {
     background:linear-gradient(155deg, color-mix(in srgb,var(--secondary-surface) 92%,transparent), rgb(16 16 16 / .88));
-    border-color:color-mix(in srgb,var(--nav-color) 28%,transparent);
-    box-shadow:inset 0 1px 0 rgb(255 255 255 / .1),0 4px 18px rgb(0 0 0 / .32);
+    box-shadow:0 4px 18px rgb(0 0 0 / .32);
 }
+.homepage.dark-mode .navigation-sheet { border-color:color-mix(in srgb,var(--nav-color) 28%,transparent); }
 .dark-mode .site-masthead .primary-nav a:not([aria-current]) { color:var(--nav-color); }
 .dark-mode .primary-nav a::before { background:rgb(255 255 255 / .12); }
 .dark-mode :is(.text-action,.dialog-close) { color:var(--nav-color); }

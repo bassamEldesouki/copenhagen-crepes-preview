@@ -205,3 +205,116 @@ body:has(.carousel-orange) { background: #eeeded; }
     .counter-card:nth-child(2) { top:auto; }
     .ingredient-list img { height:clamp(78px,19vw,122px); }
 }
+
+.about-kitchen {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center;
+    gap: clamp(24px, 5vw, 72px); padding: clamp(36px, 5vw, 72px) var(--gutter);
+}
+.about-kitchen { background: linear-gradient(var(--surface), var(--paper)); }
+.about-copy { width: min(100%, 48ch); justify-self: center; }
+.about-copy :is(h1,h2) { margin: 0; font: 400 var(--title-size)/1.12 var(--headline); letter-spacing: var(--heading-spacing); }
+.about-kitchen img { display: block; width: 100%; height: auto; border-radius: 22px; }
+@media (max-width:740px) {
+    .about-kitchen { grid-template-columns: 1fr; }
+    .about-kitchen img { order: 1; }
+}
+.workshop-link { display: block; width: fit-content; margin-top: 12px; color: inherit; text-underline-offset: .2em; }
+
+
+.page-hero {
+    position: relative; isolation: isolate; display: grid; align-items: end; justify-items: center;
+    margin-top: calc(0px - var(--nav-height)); min-height: 100vh;
+    min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+    padding-top: calc(var(--nav-height) + 1rem);
+    background-color: #101010; color: white;
+}
+.page-hero > img, .page-hero-video, .page-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.page-hero > img, .page-hero-video { z-index: -2; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .page-hero-video { display: none; } }
+.page-hero::before {
+    content: ""; z-index: -1;
+    background: linear-gradient(to bottom, rgb(0 0 0 / .46), rgb(0 0 0 / .14) 25%, rgb(0 0 0 / .60) 56%, rgb(0 0 0 / .83));
+}
+.page-hero .film-caption { grid-area: 1 / 1; }
+.page-hero .film-caption .section-label { color: inherit; margin: 0 auto 10px; }
+.workshop-related {
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    gap: .55em; min-height: 44px; color: var(--red);
+    margin: 14px 8px 18px; max-width: calc(100% - 16px);
+    padding: 0 6px; border-radius: 999px;
+    border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 65%, transparent);
+    background: transparent; font-weight: 600; line-height: 1.35; text-decoration: none;
+}
+.dark-mode .workshop-related {
+    color: color-mix(in srgb,var(--red) 82%, white); }
+.workshop-related span {
+    display: inline-grid; place-items: center; flex: none; width: 1.65em; height: 1.65em;
+    border-radius: 50%; background: var(--red); color: white; line-height: 1;
+}
+.workshop-related:is(:hover,:focus-visible) { border-color: currentColor; }
+@media (max-height: 480px) and (orientation: landscape) {
+    .page-hero { padding-top: var(--nav-height); }
+    .page-hero .film-caption { margin-bottom: calc(var(--dock-height, 0px) + 10px); }
+    .page-hero .film-caption p { margin-block: 4px 8px; line-height: 1.4; max-width: 62ch; }
+}
+.page-content { max-width: 76ch; margin-inline: auto; padding: var(--space) var(--gutter); }
+@media (hover:none) and (pointer:coarse) {
+    .page-hero {
+        min-height: calc(100lvh - var(--wp-admin--admin-bar--height, 0px));
+        padding-bottom: max(0px, calc(100lvh - 100dvh));
+    }
+}
+
+.workshop-learning, .workshop-gathering, .workshop-fillings, .workshop-booking {
+    padding: clamp(42px,6.5vw,100px) var(--gutter);
+}
+.workshop-learning { background: linear-gradient(var(--paper), var(--surface)); }
+.workshop-gathering { background: var(--surface); }
+.workshop-fillings { background: linear-gradient(var(--surface), var(--paper) 60%); }
+.workshop-booking { background: linear-gradient(var(--paper),var(--surface) 30%,var(--surface) 80%,var(--paper)); }
+:is(.workshop-learning,.workshop-gathering,.workshop-fillings,.workshop-booking) h2 {
+    margin: 0; font: 400 var(--title-size)/1.13 var(--headline); letter-spacing: var(--heading-spacing);
+    text-wrap: balance; hyphens: auto; overflow-wrap: anywhere;
+    scroll-margin-top: calc(var(--nav-height) + 18px);
+}
+:is(.workshop-learning,.workshop-gathering,.workshop-fillings) h3 {
+    margin: 18px 0 7px; font-size: clamp(1.2rem,1.8vw,1.55rem); line-height: 1.25;
+}
+.workshop-intro { max-width: 62ch; margin: 0 auto clamp(26px,4vw,48px); text-align: center; }
+.workshop-intro p { margin: 14px auto 0; max-width: 55ch; }
+.workshop-steps, .workshop-company, .workshop-flavours, .workshop-booking-inner {
+    display: grid; align-items: start; gap: clamp(22px,3vw,48px); margin-inline: auto; max-width: 1160px;
+}
+.workshop-steps { grid-template-columns: repeat(3,minmax(0,1fr)); }
+:is(.workshop-steps,.workshop-flavours,.workshop-company) img {
+    display: block; width: 100%; height: auto; object-fit: cover; border-radius: 22px;
+}
+.workshop-steps img, .workshop-flavours img { aspect-ratio: 3/2; }
+.workshop-steps p, .workshop-flavours p { margin: 0; }
+.workshop-company, .workshop-flavours, .workshop-fillings > .workshop-next { max-width: 1060px; }
+.workshop-company, .workshop-flavours { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.workshop-company { align-items: center; gap: clamp(24px,5vw,76px); }
+.workshop-company h3 { margin-top: 24px; }
+.workshop-company p { margin: 0; }
+.workshop-company img { aspect-ratio: 4/3; }
+.workshop-booking-inner { max-width: 980px; grid-template-columns: 1.5fr 1fr; align-items: center; }
+.workshop-booking-inner > div:last-child { justify-self: center; }
+.workshop-booking-inner p { margin: 12px 0 0; }
+.workshop-next { margin-top: 18px; text-align: start; }
+.workshop-next p { max-width: 54ch; margin: 0 0 6px; }
+.workshop-fillings > .workshop-next { margin: 32px auto 0; }
+@media (min-width: 701px) {
+    .workshop-company > :last-child { grid-column: 1; grid-row: 1; }
+    .workshop-company > :first-child { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 700px) {
+    .workshop-steps, .workshop-company, .workshop-flavours, .workshop-booking-inner { grid-template-columns: 1fr; }
+    .workshop-intro { text-align: start; }
+    .workshop-intro p { margin-inline: 0; }
+    .workshop-steps, .workshop-flavours { gap: 34px; }
+    .workshop-booking-inner > div:last-child { justify-self: start; }
+    .workshop-company img { max-height: 360px; }
+}
+@media (max-width: 400px) {
+    .booking-form [data-workshop-fields] { grid-template-columns: 1fr; }
+}

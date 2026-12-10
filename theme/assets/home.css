@@ -7,6 +7,8 @@
     --float-shadow: 0 20px 36px -20px rgb(0 0 0 / .27), 0 4px 12px -7px rgb(0 0 0 / .13);
     --space: clamp(52px,7vw,110px);
     --nav-height: 72px;
+    --nav-control-height: calc(1lh + 36px);
+    --nav-control-radius: 17px;
     --header-logo:72px;
     --action-paper: var(--button);
     --action-ink: var(--surface);
@@ -29,13 +31,24 @@
 .primary-nav a:hover, .nav-book:hover, .home-footer nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
 .navigation-row { display: contents; }
 .mobile-menu { display: none; }
+.site-masthead :is(.primary-nav, .crepe-booking) {
+    box-sizing: border-box;
+    height: var(--nav-control-height);
+    border: 0;
+    border-radius: var(--nav-control-radius);
+}
 .crepe-booking {
     display: inline-flex; flex: none; flex-direction: column; align-items: center; justify-content: center;
-    min-width: 44px; min-height: 44px; gap: 2px; padding: 7px 20px; border-radius: 17px;
-    border: 1px solid transparent; color: var(--white); background: var(--red);
+    min-width: 44px; min-height: 44px; gap: 2px; padding: 7px 20px;
+    color: #861226; background: linear-gradient(150deg,#fff5f4,#ffd6d9);
+    box-shadow: 0 3px 12px rgb(89 13 27 / .22);
     font: inherit; white-space: nowrap;
 }
-.crepe-booking:is(:hover,:focus-visible,[aria-current]) { background: color-mix(in srgb,var(--red) 88%,var(--navy)); }
+.navigation-row .crepe-booking .dock-icon {
+    width: 23px; height: 23px; padding: 3px; box-sizing: border-box;
+    border-radius: 50%; background: var(--red); color: white;
+}
+.crepe-booking:is(:hover,:focus-visible) { background: #ffe0e2; box-shadow: 0 4px 14px rgb(89 13 27 / .3); }
 .crepe-booking[aria-current] { font-weight:700; }
 @media (min-width:741px) {
     .homepage .site-masthead { column-gap:12px; }
@@ -43,9 +56,9 @@
 }
 .site-masthead .primary-nav { gap: 0; padding: 5px; }
 .site-masthead .primary-nav, .homepage .navigation-sheet {
-    border: 1px solid rgb(255 255 255 / .82); border-radius: 23px;
-    background: #f0f6fa; box-shadow: inset 0 1px 0 rgb(255 255 255 / .65), 0 4px 18px rgb(16 43 66 / .18);
+    background: #f0f6fa; box-shadow: 0 4px 18px rgb(16 43 66 / .18);
 }
+.homepage .navigation-sheet { border: 1px solid rgb(255 255 255 / .82); border-radius: 23px; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .site-masthead .primary-nav, .homepage .navigation-sheet {
         background: linear-gradient(160deg,rgb(255 255 255 / .84),rgb(240 246 250 / .67));
@@ -68,7 +81,7 @@
 }
 @media (min-width:741px) {
     .primary-nav, .home-footer nav, .crepe-booking { font-size: 1rem; }
-    .site-masthead .primary-nav { padding-block: 3px; border-radius: 19px; }
+    .site-masthead .primary-nav { padding-block: 3px; }
     .homepage .site-masthead .primary-nav > :where(a,.planned-page) {
         padding: 3px clamp(7px,calc(2vw - 8px),18px); gap: 0; border-radius: 15px;
     }
@@ -210,16 +223,20 @@
     .primary-nav, .crepe-booking { font-size: clamp(.8125rem,3.65vw,.9375rem); }
     .homepage {
         --dock-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-        --dock-bar-height: max(66px, calc(1.7em + 37px));
+        --nav-control-height: calc(1lh + 39px);
+        --dock-bar-height: calc(clamp(.8125rem,3.65vw,.9375rem) * 1.7 + 39px);
         --dock-height: calc(var(--dock-bottom) + var(--dock-bar-height) + 6px);
         --sheet-bottom: calc(var(--dock-bottom) + var(--dock-bar-height) + 12px);
     }
+    .homepage:not(.past-hero) .crepe-booking,
+    .homepage.booking-in-view .crepe-booking,
+    .homepage:has(.booking-dialog[open]) .crepe-booking { display: none; }
     .navigation-row {
         position: fixed; inset: auto max(9px,env(safe-area-inset-right)) var(--dock-bottom) max(9px,env(safe-area-inset-left));
         display:flex; align-items:center; gap:8px; max-width:520px; margin-inline:auto;
     }
     .site-masthead .primary-nav {
-        flex:1; min-width:0; height:var(--dock-bar-height);
+        flex:1; min-width:0;
     }
     .homepage .site-masthead .primary-nav > a, .mobile-menu {
         flex: 1 0 auto; height: 100%;
@@ -250,7 +267,7 @@
     .home-footer nav, .sheet-links { font-size: clamp(.875rem,4.35vw,1.0625rem); }
     .navigation-row { gap: 4px; }
     .navigation-row .crepe-booking { padding-inline: clamp(10px,calc(10vw - 22px),17px); }
-    .site-masthead .primary-nav { padding-inline: 3px; }
+    .site-masthead .primary-nav { padding-inline: 2px; }
     .homepage .site-masthead .primary-nav > a { padding-inline: 1px; }
 }
 @media(max-width:360px) {

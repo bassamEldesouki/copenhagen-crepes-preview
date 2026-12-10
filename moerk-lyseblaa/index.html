@@ -17,9 +17,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 <link rel='stylesheet' id='cc-theme-css' href='../theme/style.css?ver=1796340965' media='all' />
 <link rel='stylesheet' id='cc-designs-css' href='../theme/assets/designs.css?ver=1796921117' media='all' />
-<link rel='stylesheet' id='cc-home-css' href='../theme/assets/home.css?ver=1796924655' media='all' />
-<link rel='stylesheet' id='cc-edition-css' href='../theme/assets/editions/carousel-orange.css?ver=1796923734' media='all' />
-<link rel='stylesheet' id='cc-signature-css' href='../theme/assets/signature.css?ver=1796923189' media='all' />
+<link rel='stylesheet' id='cc-home-css' href='../theme/assets/home.css?ver=1796927308' media='all' />
+<link rel='stylesheet' id='cc-edition-css' href='../theme/assets/editions/carousel-orange.css?ver=1796930844' media='all' />
+<link rel='stylesheet' id='cc-signature-css' href='../theme/assets/signature.css?ver=1796925134' media='all' />
 <style id="wp-emoji-styles-inline-css">
 
 	img.wp-smiley, img.emoji {
@@ -76,15 +76,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                 </svg>
                 <span>Pandekagedej</span>
             </a>
-            <a class="nav-secondary" href="#om-os">
+            <a class="nav-secondary nav-about" href="../moerk-lyseblaa/om-os/">
     <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
     <span>Om os</span>
 </a>
-<span class="nav-secondary planned-page" aria-disabled="true" title="Kommer snart">
+<a class="nav-secondary nav-workshops" href="../moerk-lyseblaa/workshops/">
     <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14a4 4 0 0 1-1-7.9 4.5 4.5 0 0 1 7-2 4.5 4.5 0 0 1 7 2A4 4 0 0 1 18 14v6H6Zm0 3h12"/></svg>
     <span>Workshops</span>
-    <small>Kommer snart</small>
-</span>
+</a>
 <a class="nav-secondary" href="#kontakt">
     <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
     <span>Kontakt os</span>
@@ -107,15 +106,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
         <button type="button" class="sheet-close" popovertarget="navigation-sheet" popovertargetaction="hide" aria-label="Luk menu">×</button>
     </div>
     <nav class="sheet-links" aria-labelledby="navigation-title">
-        <a class="nav-secondary" href="#om-os">
+        <a class="nav-secondary nav-about" href="../moerk-lyseblaa/om-os/">
     <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
     <span>Om os</span>
 </a>
-<span class="nav-secondary planned-page" aria-disabled="true" title="Kommer snart">
+<a class="nav-secondary nav-workshops" href="../moerk-lyseblaa/workshops/">
     <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14a4 4 0 0 1-1-7.9 4.5 4.5 0 0 1 7-2 4.5 4.5 0 0 1 7 2A4 4 0 0 1 18 14v6H6Zm0 3h12"/></svg>
     <span>Workshops</span>
-    <small>Kommer snart</small>
-</span>
+</a>
 <a class="nav-secondary" href="#kontakt">
     <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
     <span>Kontakt os</span>
@@ -191,7 +189,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                             </ul>
             <p>Bag dine egne Crepes med vores pandekagedej. Bestil den mængde, du skal bruge, og vælg selv fyldet.</p>
                             <button class="card-action" type="button" data-inquiry="dej">Køb pandekagedej ↗</button>
-                    </article>
+                                    <a class="workshop-link" href="../moerk-lyseblaa/workshops/">Lær at bage med dejen →</a>
+                                    </article>
     </section>
 <div class="menu-hero" id="menu">
     <section class="pan-menu" aria-label="Vores pandekager">
@@ -259,7 +258,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
         <h2 id="event-title">Skal vi bage til jeres fest?</h2>
         <p>En fødselsdag i haven, en firmafest eller et bryllup. Fortæl os hvor, hvornår og hvor mange I bliver, så finder vi en menu til jer.</p>
         <button class="home-cta" type="button" data-inquiry="event">Få et tilbud <span aria-hidden="true">↗</span></button>
-    </div>
+                    <a class="workshop-link" href="../moerk-lyseblaa/workshops/">Se vores pandekageworkshop →</a>
+            </div>
 </section>
 <section id="anmeldelser" class="reviews-section home-section" aria-labelledby="reviews-title">
     <header class="reviews-heading">
@@ -412,6 +412,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                         <label>Hvad drejer det sig om?
             <select name="topic">
                 <option value="event">Book pandekagevognen</option>
+                <option value="workshop" >Pandekageworkshop</option>
                 <option value="dej" >Køb pandekagedej</option>
                 <option value="kontakt">Andet spørgsmål</option>
             </select>
@@ -423,7 +424,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <label>Ønsket dato<input type="date" name="event_date"></label>
             <label>Antal gæster<input type="number" min="1" name="guests"></label>
         </div>
-                <label data-dough-field hidden>Hvor meget dej vil du bestille?
+                <div data-workshop-fields class="form-row" hidden>
+            <label>Anledning<input name="occasion" placeholder="F.eks. fødselsdag" disabled></label>
+            <label>By eller sted<input name="workshop_location" placeholder="Hvor vil I bage?" disabled></label>
+        </div>
+        <label data-dough-field hidden>Hvor meget dej vil du bestille?
             <input name="quantity" placeholder="F.eks. 3 liter" required disabled>
         </label>
         <label>Din besked<textarea name="details" rows="3"></textarea></label>
@@ -432,5 +437,5 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </form>
 </dialog>
 </div>
-<script id="cc-site-js" src="../theme/assets/site.js?ver=1796923189"></script>
+<script id="cc-site-js" src="../theme/assets/site.js?ver=1796930109"></script>
 </body></html>
