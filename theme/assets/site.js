@@ -56,13 +56,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const masthead = home.querySelector('.site-masthead');
     const navigationSheet = home.querySelector('#navigation-sheet');
-    navigationSheet.addEventListener('click', event => {
+    navigationSheet?.addEventListener('click', event => {
         if (event.target.closest('a')) navigationSheet.hidePopover();
     });
-    matchMedia('(max-width:740px)').addEventListener('change', () => navigationSheet.hidePopover?.());
+    matchMedia('(max-width:740px)').addEventListener('change', () => navigationSheet?.hidePopover?.());
 
     home.classList.add('interactive');
-    new ResizeObserver(() => {
+    if (masthead) new ResizeObserver(() => {
         home.style.setProperty('--nav-height', masthead.offsetHeight + 'px');
     }).observe(masthead);
 
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         motionPreference.addEventListener('change', syncPlayback);
     }
     const clientTrack = home.querySelector('.client-track');
-    const clientLogos = clientTrack?.querySelector('.client-group').children;
+    const clientLogos = clientTrack?.querySelector('.client-group')?.children || [];
     let selectedLogo = 0;
     let logoSlide;
     home.querySelectorAll('[data-client-step]').forEach(button => {
@@ -116,19 +116,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const film = home.querySelector('#crepe-film');
     if (film) {
-        const row = masthead.querySelector('.navigation-row');
+        const row = masthead?.querySelector('.navigation-row');
         const showDock = () => home.classList.add('dock-ready');
         if (scrollY > 0 || (location.hash && location.hash !== '#forside') ||
             motionPreference.matches || !matchMedia('(max-width:740px)').matches) {
             showDock();
         } else {
-            row.addEventListener('animationend', showDock, { once:true });
+            row?.addEventListener('animationend', showDock, { once:true });
             window.addEventListener('scroll', showDock, { once:true, passive:true });
         }
         const landscapePoster = film.poster;
         const portrait = matchMedia('(max-aspect-ratio: 1/1)');
         const setPoster = () => { film.poster = portrait.matches ? film.dataset.portraitPoster : landscapePoster; };
-        const stage = film.closest('.film-hero');
+        const stage = film.closest('.film-hero') || film.parentElement;
         let replayTimer;
         const clearEnding = () => {
             clearTimeout(replayTimer);
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const hero = home.querySelector(".film-hero, .page-hero");
-    if (!hero) return;
+    if (!hero || !masthead) return;
     const bookingSection = home.querySelector('#event');
     let visibilityObserver;
     new ResizeObserver(() => {
@@ -186,10 +186,11 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupReviews(track) {
     const cards = [...track.children];
     const controls = track.nextElementSibling;
-    const dots = controls.querySelector('.guest-dots');
-    const prev = controls.querySelector('[data-review-prev]');
-    const next = controls.querySelector('[data-review-next]');
-    const play = controls.querySelector('[data-review-play]');
+    const dots = controls?.querySelector('.guest-dots');
+    const prev = controls?.querySelector('[data-review-prev]');
+    const next = controls?.querySelector('[data-review-next]');
+    const play = controls?.querySelector('[data-review-play]');
+    if (!dots || !prev || !next || !play || !cards.length) return;
     const english = document.documentElement.lang === 'en';
     const wide = matchMedia('(min-width: 760px)');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -235,7 +236,7 @@ function setupReviews(track) {
             track.append(page);
             const dot = document.createElement('button');
             dot.type = 'button';
-            dot.setAttribute('aria-label', (english ? 'Show review by ' : 'Vis anmeldelse fra ') + cards[start].querySelector('strong').textContent);
+            dot.setAttribute('aria-label', (english ? 'Show review by ' : 'Vis anmeldelse fra ') + (cards[start].querySelector('strong')?.textContent || String(start+1)));
             dot.onclick = () => go(start / perPage);
             dots.append(dot);
         }
@@ -264,3 +265,10 @@ function setupReviews(track) {
     }
     document.addEventListener('visibilitychange', update);
 }
+
+// A browser may restore the previous document without loading its styles again.
+window.addEventListener('pageshow', event => {
+    if (!event.persisted || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const screen = document.querySelector('.crepe-arrival');
+    if (screen) screen.replaceWith(screen.cloneNode(true));
+});

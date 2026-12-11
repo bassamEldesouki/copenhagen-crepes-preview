@@ -401,6 +401,7 @@ body:has(.carousel-orange) { background: #eeeded; }
 }
 .offer-paper .coffee-option input { width: 1.3rem; height: 1.3rem; flex: none; accent-color: var(--red); }
 .coffee-option small { display: block; }
+.offer-paper .workshop-extras .coffee-option { margin-top: .75rem; }
 .offer-paper .booking-form small { font-size: .9em; }
 .offer-paper .dialog-submit { justify-self: start; min-height: 44px; min-width: 7rem; cursor: pointer; }
 .offer-paper .dialog-submit:disabled { cursor: default; opacity: .8; }

@@ -82,3 +82,5 @@ body:has(.carousel-orange.dark-mode) { background:#101010; }
 .dark-mode :is(.text-action,.dialog-close) { color:var(--nav-color); }
 .dark-mode :is(a,button,summary,input,select,textarea):focus-visible { outline:2px solid currentColor; }
 .dark-mode .booking-form :is(input,textarea,select) { background:var(--surface); border-color:var(--muted); }
+.homepage .workshop-next .workshop-related {color:color-mix(in srgb,var(--red) 87%,#102b42)}
+.homepage.dark-mode .workshop-next .workshop-related {color:color-mix(in srgb,var(--red) 62%,#fff)}

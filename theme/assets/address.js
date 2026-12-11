@@ -5,7 +5,9 @@
     const english = document.documentElement.lang === 'en';
     const list = document.getElementById('offer-address-list');
     const status = document.getElementById('offer-address-status');
+    if (!input.form || !list || !status) return;
     const {postcode, city} = input.form.elements;
+    if (!postcode || !city) return;
     let results = [];
     let active = -1;
     let pending;
