@@ -1,9 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
-    const coffeeCart = document.querySelector('.booking-form #coffee-cart');
-    if (coffeeCart && new URLSearchParams(location.search).get('coffee') === '1') {
-        coffeeCart.defaultChecked = true;
-    }
     const languageKey = 'copenhagen-crepes.language';
     const switcher = document.querySelector('[data-language-switch]');
     if (switcher) {
