@@ -1,5 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
+    const coffeeCart = document.querySelector('.booking-form #coffee-cart');
+    if (coffeeCart && new URLSearchParams(location.search).get('coffee') === '1') {
+        coffeeCart.defaultChecked = true;
+    }
     const languageKey = 'copenhagen-crepes.language';
     const switcher = document.querySelector('[data-language-switch]');
     if (switcher) {
@@ -163,24 +167,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const hero = home.querySelector(".film-hero, .page-hero");
-    if (!hero || !masthead) return;
-    const bookingSection = home.querySelector('#event');
-    let visibilityObserver;
-    new ResizeObserver(() => {
-        visibilityObserver?.disconnect();
-        const top = masthead.offsetHeight + (parseFloat(getComputedStyle(masthead).top) || 0);
-        visibilityObserver = new IntersectionObserver(entries => {
-            for (const entry of entries) {
-                if (entry.target === hero) {
-                    home.classList.toggle('past-hero', !entry.isIntersecting && entry.boundingClientRect.top < 0);
-                } else {
-                    home.classList.toggle('booking-in-view', entry.isIntersecting);
-                }
-            }
-        }, { rootMargin: '-' + (top + 1) + 'px 0px 0px' });
-        visibilityObserver.observe(hero);
-        if (bookingSection) visibilityObserver.observe(bookingSection);
-    }).observe(masthead);
+    if (hero) {
+        new IntersectionObserver(([entry]) => {
+            home.classList.toggle('past-hero', !entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+        }).observe(hero);
+    }
 });
 
 function setupReviews(track) {

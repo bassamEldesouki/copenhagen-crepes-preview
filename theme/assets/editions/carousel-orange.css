@@ -53,6 +53,7 @@ body:has(.carousel-orange) { background: #eeeded; }
 .film-caption { grid-area:2 / 1; width:min(92%,700px); margin-bottom:clamp(38px,7vh,86px); text-align:center; }
 .film-caption h1 { margin:0; font:400 var(--title-size)/1.12 var(--headline); letter-spacing:var(--heading-spacing, .01em); text-wrap:balance; }
 .film-caption p { max-width:42ch; margin:14px auto 20px; line-height:1.7; text-wrap:balance; }
+.film-hero .film-caption p { width:100%; max-width:48ch; }
 .film-book {
     display:inline-flex; align-items:center; justify-content:center; gap:16px;
     min-height:56px; min-width:182px; padding:13px 30px; border:0; border-radius:99px;
@@ -449,8 +450,21 @@ body:has(.carousel-orange) { background: #eeeded; }
 .home-workshops { background: linear-gradient(var(--surface),var(--paper)); }
 .feature-photo { position: relative; }
 .feature-photo > img:first-child { display: block; width: 100%; height: auto; border-radius: 22px; }
-.dough-photo { margin: 0 7% 6% 0; }
+.dough-photo { margin: 0 4% 4% 0; }
 .dough-bottle { position: absolute; right: -6%; bottom: -6%; width: auto; height: 62%; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .18)); }
+.home-feature:is(.dough-feature, .home-workshops) {
+    padding-inline: max(clamp(12px, 2.5vw, 40px), calc((100% - 1440px) / 2));
+    gap: clamp(24px, 4vw, 64px);
+}
+@media (min-width:741px) {
+    .dough-feature { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .home-workshops { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+    .home-workshops .feature-copy { justify-self: center; }
+}
+@media (max-width:740px) {
+    :is(.dough-feature, .home-workshops) .feature-copy { padding-inline: 8px; }
+    :is(.dough-feature, .home-workshops) .feature-photo > img:first-child { aspect-ratio: 4 / 3; object-fit: cover; }
+}
 .feature-copy h2, .event-faq h2 { overflow-wrap: anywhere; }
 .feature-copy p { margin: 14px 0 24px; max-width: 46ch; }
 .menu-films { flex: 1; align-content: center; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(26px,4vw,70px); background: var(--surface); }
@@ -530,6 +544,25 @@ body:has(.carousel-orange) { background: #eeeded; }
 .event-gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2.4vw,36px); margin-top: 24px; }
 .event-gallery img { width: 100%; display: block; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 18px; }
 @media (max-width:740px) { .event-gallery-grid { grid-template-columns: 1fr; } .coffee-partner figure img { max-height: 460px; } }
+.source-gallery .event-gallery-grid { align-items: start; }
+@media (min-width:601px) and (max-width:1000px) {
+    .source-gallery .event-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#fyld-paa-panden, #opstillinger {
+    max-width: 1480px;
+    padding-inline: clamp(16px, 3vw, 44px);
+}
+:is(#fyld-paa-panden, #opstillinger) .event-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(22px, 3vw, 44px) clamp(16px, 2vw, 28px);
+}
+#opstillinger img { aspect-ratio: 16 / 10; }
+@media (min-width:680px) {
+    #fyld-paa-panden .event-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width:840px) {
+    #opstillinger .event-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .kitchen-film-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(20px,4vw,60px); margin-top: 24px; }
 .kitchen-film-pair figure { margin: 0; }
 .kitchen-film-pair video { width: 100%; height: auto; display: block; border-radius: 20px; }
@@ -545,4 +578,30 @@ body:has(.carousel-orange) { background: #eeeded; }
     .homepage .site-masthead .primary-nav > a { padding-inline: 5px; }
     .site-masthead :is(.primary-nav, .crepe-booking, .nav-language) { font-size: .875rem; }
     .site-masthead .crepe-booking { padding-inline: 12px; }
+}
+
+@media (max-width: 740px) {
+    .coffee-partner .home-cta {
+        box-sizing: border-box;
+        max-width: 100%;
+        min-height: 44px;
+        padding-inline: 1rem;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+.pancake-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .65rem;
+}
+.pancake-hero-actions .home-cta {
+    max-width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    justify-content: center;
+    padding-inline: 1rem;
+    margin: 0;
 }

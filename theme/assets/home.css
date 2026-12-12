@@ -61,7 +61,8 @@
     border-radius: 50%; background: var(--red); color: white;
 }
 .crepe-booking:is(:hover,:focus-visible) { background: #ffe0e2; box-shadow: 0 4px 14px rgb(89 13 27 / .3); }
-.crepe-booking[aria-current] { font-weight:700; }
+.homepage.offer-page .crepe-booking,
+.homepage:has(main :is(.film-hero, .page-hero)):not(.past-hero) .crepe-booking { display: none; }
 @media (min-width:741px) {
     .homepage .site-masthead { column-gap:12px; }
 }
@@ -182,6 +183,8 @@
     .client-group li { width: 25cqi; }
 }
 .client-mark { display: block; width: min(100%, 200px); height: 46px; object-fit: contain; }
+.client-mark { color-scheme: light; }
+.dark-mode .client-mark { color-scheme: dark; }
 .homepage:not(.dark-mode) .client-mark-reversed { filter: brightness(0); }
 .dark-mode .client-mark[src*="/furuno.svg"] { filter: brightness(2); }
 .reviews-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -223,9 +226,6 @@
         --dock-height: calc(var(--dock-bottom) + var(--dock-bar-height) + 6px);
         --sheet-bottom: calc(var(--dock-bottom) + var(--dock-bar-height) + 12px);
     }
-    .homepage:not(.past-hero) .crepe-booking,
-    .homepage.booking-in-view .crepe-booking,
-    .homepage.offer-page .crepe-booking { display: none; }
     .navigation-row {
         position: fixed; inset: auto max(9px,env(safe-area-inset-right)) var(--dock-bottom) max(9px,env(safe-area-inset-left));
         display:flex; align-items:center; gap:8px; max-width:520px; margin-inline:auto;
